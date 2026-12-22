@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manifesto for Specifications-Driven Development</title>
+  <meta name="description" content="The Manifesto and Twelve Principles of Specifications-Driven Development (SDD)." />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f14;
+        --surface: #111827;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #1f2937;
+        --accent: #2dd4bf;
+        --accent-soft: #0f2928;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 1rem;
+    }
+
+    .lead {
+      font-size: 1.125rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.25rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .manifesto-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 2rem;
+      margin: 1.75rem 0;
+    }
+
+    .value-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .value-list li {
+      font-size: 1.15rem;
+      line-height: 1.45;
+    }
+
+    .value-left {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .value-over {
+      color: var(--muted);
+      font-weight: 400;
+      margin: 0 0.25rem;
+    }
+
+    .value-right {
+      color: var(--muted);
+    }
+
+    .manifesto-note {
+      margin: 1.5rem 0 0;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .disclaimer {
+      font-size: 0.95rem;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .principles-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .principle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+    }
+
+    .principle-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .principle-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .principle h3 {
+      font-size: 1.075rem;
+      margin: 0;
+      line-height: 1.35;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.975rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-top: 4rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Specifications-Driven Development</div>
+      <h1>Manifesto for Specifications-Driven Development</h1>
+      <p class="lead">
+        Uncovering better ways of building software where the product is no longer the shipped code,
+        but the collection of requirements and test scenarios that reliably reproduce it under
+        varying conditions with the same predictable outcome.
+      </p>
+    </header>
+
+    <section id="manifesto">
+      <h2>The Manifesto</h2>
+      <div class="manifesto-card">
+        <ul class="value-list">
+          <li>
+            <span class="value-left">Executable and Assertable Specifications</span>
+            <span class="value-over">over</span>
+            <span class="value-right">Narrative User Stories</span>
+          </li>
+          <li>
+            <span class="value-left">Isolated Project Context</span>
+            <span class="value-over">over</span>
+            <span class="value-right">Massive Monolithic Access</span>
+          </li>
+          <li>
+            <span class="value-left">Ironclad System Boundaries</span>
+            <span class="value-over">over</span>
+            <span class="value-right">Full-Stack Flexibility</span>
+          </li>
+          <li>
+            <span class="value-left">Automated Testing Harnesses</span>
+            <span class="value-over">over</span>
+            <span class="value-right">Human Trust and Hope</span>
+          </li>
+        </ul>
+        <p class="manifesto-note">
+          That is, while there is value in the items on the right, we value the items on the left more.
+        </p>
+      </div>
+
+      <p class="disclaimer">
+        The structure, feel, and core phrasing of this document are intentionally modeled after the
+        original Manifesto for Agile Software Development. This does not attempt to invalidate that
+        manifesto, but rather enrich it by shifting focus toward deterministic, executable requirements.
+      </p>
+    </section>
+
+    <section id="principles">
+      <h2>Twelve Principles of Specification-Driven Development</h2>
+      <div class="principles-grid">
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">01</span>
+            <h3>Specification Quality Dictates System Quality</h3>
+          </div>
+          <p>
+            The limit of an application's reliability is the precision of its specification, not the
+            capability of the execution engine. When code is written directly to satisfy a deterministic
+            contract, a defect in production is not merely a coding error—it is a failure of structural
+            clarity inside the specification.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">02</span>
+            <h3>Code is Disposable; The Spec is Immutable</h3>
+          </div>
+          <p>
+            Code is a transient, low-cost byproduct that can be deleted and regenerated at any time.
+            The specification is the permanent, version-controlled repository of systemic truth. We do
+            not refactor codebase syntax; we refactor the parameters of the specification and allow the
+            pipeline to overwrite the implementation.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">03</span>
+            <h3>Value Realization Happens Upstream</h3>
+          </div>
+          <p>
+            The primary locus of engineering leverage sits in the planning, boundary-setting, and
+            requirement-validation phases. Value is created when an architect resolves an operational
+            ambiguity or closes a loophole in a data contract—not during the mechanical process of
+            assigning text to a source file.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">04</span>
+            <h3>Progress is Measured by Passing Assertions, Not Lines of Code</h3>
+          </div>
+          <p>
+            Code volume is a financial liability and a surface area for bugs. True velocity is measured
+            by the percentage of executable and assertable specifications that clear an automated
+            verification harness. The ideal implementation achieves the specification's constraints using
+            the minimum number of files.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">05</span>
+            <h3>Explicit Constraints Defeat Intentional Drift</h3>
+          </div>
+          <p>
+            Left unconstrained, developers and compilers guess intent, resulting in architectural drift
+            and legacy leakage. Every valid boundary condition, data schema, performance latency, and
+            explicit out-of-scope rule should be declared upfront in the specification to prevent
+            arbitrary implementation decisions.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">06</span>
+            <h3>Atomic Decomposition is Mandatory for Architectural Coherence</h3>
+          </div>
+          <p>
+            The precision of execution degrades as the physical scope of a task expands. Software features
+            should be decomposed within the specification layer into micro-tasks that alter only a minimal,
+            targeted subset of files in brief, isolated runs.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">07</span>
+            <h3>Isolating Context Minimizes Computational Noise</h3>
+          </div>
+          <p>
+            An implementation loop should not be granted broad visibility of a massive, uncoupled
+            repository. The specification slices the application down to its exact inputs, outputs, and
+            target code vectors (<code>mutable_files</code>), maximizing output precision and system speed.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">08</span>
+            <h3>System Boundaries Must Be Sealed and Language-Agnostic</h3>
+          </div>
+          <p>
+            Architectural layers communicate exclusively through strict, language-agnostic data contracts
+            (such as JSON Schema, OpenAPI, or Protocol Buffers). By sealing these interfaces outside the
+            active code files, separate modules can be implemented concurrently without semantic
+            cross-contamination.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">09</span>
+            <h3>The Specification is an Executable Contract</h3>
+          </div>
+          <p>
+            Specifications are not passive documents designed to be read casually; they are active
+            configuration engines. The state machines, behavioral blocks (Gherkin), and metadata
+            parameters declared within a specification compile directly into automated test stubs that
+            govern the containment sandbox.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">10</span>
+            <h3>Engineering Focus Shifts to Gatekeeping and Governance</h3>
+          </div>
+          <p>
+            Engineers graduate from manual line-by-line syntax work into Context Engineers and Harness
+            Operators—shifting time away from mechanical parsing and syntax debugging toward high-level
+            data design, edge-case planning, and structural quality audits at the pull request gate.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">11</span>
+            <h3>Sustainable Velocity Demands Automated Self-Correction</h3>
+          </div>
+          <p>
+            To scale software without linear headcount growth, the execution harness proactively handles
+            compiler and testing failures. The pipeline captures stack traces and feeds them back into
+            self-correction loops, escalating a task to a human architect only when a hard threshold is
+            reached.
+          </p>
+        </article>
+
+        <article class="principle">
+          <div class="principle-header">
+            <span class="principle-num">12</span>
+            <h3>Continuous Optimization of the Assembly Line</h3>
+          </div>
+          <p>
+            At regular intervals, the engineering team tunes the automated containment environments,
+            updates linting rule definitions, and refines validation metrics—continuously optimizing
+            the structural and financial efficiency of the delivery pipeline.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Specifications-Driven Development (SDD)</span>
+      <span>Version 1.0.0 &middot; 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
